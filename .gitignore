@@ -1,0 +1,12 @@
+# Executável compilado (recompilar com pyinstaller)
+Downloader
+
+# Symlink local para os wallpapers do Steam
+Wallpapers
+
+# Artefatos de build
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
