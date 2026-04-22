@@ -137,7 +137,7 @@ def baixar_workshop(url):
         print("\n✗ Não foi possível extrair o ID do item de Workshop.")
         return False
 
-    pasta = os.path.join(os.path.expanduser("~"), "Downloads")
+    pasta = os.path.join(os.path.expanduser("~"), "Downloads", workshop_id)
     os.makedirs(pasta, exist_ok=True)
 
     print(f"\n  ID do Workshop: {workshop_id}")

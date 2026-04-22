@@ -581,8 +581,9 @@ class App(ctk.CTk):
             self._log_main("Tentando login anônimo...\n")
 
             def tentar_anonimo():
-                os.makedirs(pasta, exist_ok=True)
-                cmd = ["steamctl", "--anonymous", "workshop", "download", "--output", pasta, wid]
+                destino = os.path.join(pasta, wid)
+                os.makedirs(destino, exist_ok=True)
+                cmd = ["steamctl", "--anonymous", "workshop", "download", "--output", destino, wid]
                 ok = self._rodar_cmd(cmd) == 0
                 if ok:
                     self._log("✓ Download concluído!")
@@ -621,7 +622,8 @@ class App(ctk.CTk):
         ).start()
 
     def _baixar_workshop_com_login(self, wid, pasta, usuario, senha, guard, apikey):
-        os.makedirs(pasta, exist_ok=True)
+        destino = os.path.join(pasta, wid)
+        os.makedirs(destino, exist_ok=True)
         self._log("Configurando API Key...")
         subprocess.run(["steamctl", "webapi", "set-key", apikey], capture_output=True, text=True)
         self._log(f"Fazendo login como '{usuario}'...")
@@ -630,7 +632,7 @@ class App(ctk.CTk):
             child = pexpect.spawn(
                 "steamctl",
                 ["--user", usuario, "--password", senha,
-                 "workshop", "download", "--output", pasta, wid],
+                 "workshop", "download", "--output", destino, wid],
                 timeout=300, encoding="utf-8",
             )
             guard_enviado = False
